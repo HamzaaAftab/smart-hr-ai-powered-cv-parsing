@@ -1,0 +1,10 @@
+.env
+
+.env.example
+
+.venv
+*.pyc
+serviceAccountKey.json
+__pycache__
+project_overview2.md
+project_overview.md
