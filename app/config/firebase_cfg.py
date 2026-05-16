@@ -1,6 +1,7 @@
 import os
 import json
 import base64
+import tempfile
 import firebase_admin
 from firebase_admin import credentials, firestore
 from dotenv import load_dotenv
@@ -14,6 +15,7 @@ def initialize_firebase():
     
     Supports two modes:
     - Production (HF Spaces): Reads FIREBASE_CREDENTIALS_B64 env var (Base64-encoded JSON)
+      and writes it to a temp file for Firebase SDK to read.
     - Local Development: Reads serviceAccountKey.json file from disk
     """
     try:
@@ -22,11 +24,12 @@ def initialize_firebase():
             # Mode 1: Base64-encoded credentials (for HF Spaces / Production)
             cred_b64 = os.getenv("FIREBASE_CREDENTIALS_B64")
             if cred_b64:
-                cred_json = json.loads(base64.b64decode(cred_b64).decode("utf-8"))
-                # Fix: private_key may have literal '\\n' instead of actual newlines
-                if "private_key" in cred_json:
-                    cred_json["private_key"] = cred_json["private_key"].replace("\\n", "\n")
-                cred = credentials.Certificate(cred_json)
+                # Decode Base64 and write to temp file (avoids private key escaping issues)
+                decoded_bytes = base64.b64decode(cred_b64)
+                tmp_cred_path = os.path.join(tempfile.gettempdir(), "firebase_creds.json")
+                with open(tmp_cred_path, "wb") as f:
+                    f.write(decoded_bytes)
+                cred = credentials.Certificate(tmp_cred_path)
                 print("Firebase: Using Base64-encoded credentials from environment.")
             else:
                 # Mode 2: File-based credentials (for local development)
