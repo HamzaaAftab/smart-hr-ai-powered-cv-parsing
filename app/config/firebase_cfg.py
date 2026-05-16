@@ -23,6 +23,9 @@ def initialize_firebase():
             cred_b64 = os.getenv("FIREBASE_CREDENTIALS_B64")
             if cred_b64:
                 cred_json = json.loads(base64.b64decode(cred_b64).decode("utf-8"))
+                # Fix: private_key may have literal '\\n' instead of actual newlines
+                if "private_key" in cred_json:
+                    cred_json["private_key"] = cred_json["private_key"].replace("\\n", "\n")
                 cred = credentials.Certificate(cred_json)
                 print("Firebase: Using Base64-encoded credentials from environment.")
             else:
