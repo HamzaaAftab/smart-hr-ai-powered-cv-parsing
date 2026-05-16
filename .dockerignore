@@ -1,0 +1,19 @@
+# Secrets - NEVER include in Docker image
+.env
+.env.*
+serviceAccountKey.json
+
+# Development files
+.venv
+.git
+__pycache__
+*.pyc
+*.pyo
+
+# Documentation (not needed in production)
+project_overview.md
+project_overview2.md
+
+# IDE
+.vscode
+.idea

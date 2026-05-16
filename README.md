@@ -1,3 +1,12 @@
+---
+title: Smart HR Backend
+emoji: 🧠
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+---
+
 # Smart HR – AI-Powered CV Screening System
 
 An intelligent AI-based recruitment and resume screening system that automates the manual hiring process by analyzing Job Descriptions (JDs) and candidate CVs using Large Language Models (LLMs), semantic embeddings, and vector search.

@@ -17,7 +17,7 @@ if LLM_PROVIDER == "groq":
         base_url="https://api.groq.com/openai/v1"
     )
     # Groq ka Llama 3 model
-    MODEL_NAME = "llama3-70b-8192"
+    MODEL_NAME = "openai/gpt-oss-120b"
     
 elif LLM_PROVIDER == "nvidia":
     client = AsyncOpenAI(
@@ -25,18 +25,16 @@ elif LLM_PROVIDER == "nvidia":
         base_url="https://integrate.api.nvidia.com/v1"
     )
     # NVIDIA Nim ka Llama 3 model
-    MODEL_NAME = "meta/llama3-70b-instruct"
+    MODEL_NAME = "deepseek-ai/deepseek-v4-pro"
 else:
     raise ValueError("Unsupported LLM Provider. Please use 'groq' or 'nvidia'.")
 
 # Pydantic Model for Schema Definition (Ye LLM ko batayega ke output kaisa hona chahiye)
 class ExtractedCVData(BaseModel):
-    name: str = Field(description="Full name of the candidate")
-    email: str = Field(description="Email address of the candidate")
-    phone: str = Field(description="Phone number of the candidate")
-    skills: list[str] = Field(description="List of technical and soft skills")
-    experience_years: float = Field(description="Total years of professional experience as a number")
-    summary: str = Field(description="Brief summary of the candidate's profile")
+    candidate_name: str = Field(description="Full name of the candidate")
+    total_experience_years: float = Field(description="Total years of professional experience as a number")
+    core_skills: list[str] = Field(description="List of technical and soft skills")
+    education: str = Field(description="Highest education degree and institution")
 
 async def extract_cv_data(cv_text: str) -> dict:
     """

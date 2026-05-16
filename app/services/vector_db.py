@@ -10,9 +10,9 @@ PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 pc = Pinecone(api_key=PINECONE_API_KEY)
 
 INDEX_NAME = "smart-hr-cvs"
-# Hum NVIDIA ka embedding model use karenge jiski dimension 1024 hoti hai.
+# Hum NVIDIA ka naya 'nv-embed-v1' use karenge jiski dimension 4096 hoti hai.
 # (Note: Agar kal ko OpenAI use karna ho jese text-embedding-3-small, tou ye 1536 hogi)
-DIMENSION = 1024 
+DIMENSION = 4096 
 
 def get_pinecone_index():
     """
@@ -54,11 +54,11 @@ async def generate_embedding(text: str) -> list[float]:
     try:
         response = await embedding_client.embeddings.create(
             input=[text],
-            model="nvidia/nv-embedqa-e5-v5", # NVIDIA ka embedding model
+            model="nvidia/nv-embed-v1", # NVIDIA ka latest 'nv-embed-v1' model
             encoding_format="float",
             extra_body={"input_type": "passage"} # NVIDIA API ki requirement hoti hai passage batana
         )
-        # Vector numbers ki list yahan se return hogi (length 1024)
+        # Vector numbers ki list yahan se return hogi (length 4096)
         return response.data[0].embedding
     except Exception as e:
         print(f"Error generating embedding: {e}")
